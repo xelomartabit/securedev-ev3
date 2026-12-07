@@ -1,0 +1,7 @@
+# Plugins sugeridos (Manage Jenkins > Plugins > Available)
+workflow-aggregator
+git
+docker-workflow
+pipeline-stage-view
+htmlpublisher
+warnings-ng

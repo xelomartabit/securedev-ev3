@@ -1,0 +1,27 @@
+# Configuracion de Dependabot (GitHub) - EV3 OCY1102
+# Revisa dependencias cada dia y abre Pull Requests con las versiones seguras.
+version: 2
+updates:
+  # Dependencias Python (requirements.txt)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "deps"
+    groups:
+      flask-stack:
+        patterns: ["Flask", "Werkzeug", "Jinja2", "MarkupSafe"]
+
+  # Imagen base del Dockerfile (python:3.12-slim)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "docker"

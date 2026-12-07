@@ -1,0 +1,33 @@
+groups:
+  - name: securedev-seguridad
+    rules:
+      - alert: AppCaida
+        expr: up{job="securedev-app"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "La app SecureDev no responde"
+          description: "El target {{ $labels.instance }} lleva mas de 30s caido."
+
+      - alert: IntentosDeAtaqueDetectados
+        expr: sum by (type) (increase(security_events_total[1m])) > 3
+        labels: {severity: high}
+        annotations:
+          summary: "Ataque tipo {{ $labels.type }} en curso"
+          description: "Mas de 3 intentos de {{ $labels.type }} bloqueados en el ultimo minuto."
+
+      - alert: TasaAltaErrores4xx
+        expr: sum(rate(http_requests_total{job="securedev-app",status=~"4.."}[1m])) > 0.5
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Muchas respuestas 4xx (posible escaneo/fuerza bruta)"
+          description: "Tasa de 4xx: {{ $value | printf \"%.2f\" }} req/s"
+
+      - alert: ErroresServidor5xx
+        expr: sum(rate(http_requests_total{job="securedev-app",status=~"5.."}[1m])) > 0.1
+        for: 30s
+        labels: {severity: high}
+        annotations:
+          summary: "Errores 5xx en la app"
+          description: "Posible explotacion o fallo: {{ $value | printf \"%.2f\" }} req/s con 5xx"

@@ -1,0 +1,13 @@
+# Doxyfile minimo - documentacion automatica del codigo seguro (EV3 OCY1102)
+PROJECT_NAME           = "SecureDev EV3"
+PROJECT_BRIEF          = "App Flask corregida - pipeline DevSecOps"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = app README.md
+FILE_PATTERNS          = *.py *.md
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+OPTIMIZE_OUTPUT_JAVA   = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES
