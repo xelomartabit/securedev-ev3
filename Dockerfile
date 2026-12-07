@@ -1,7 +1,7 @@
 # Imagen de la aplicacion SecureDev (EV3 OCY1102)
 # Construir:  docker build --build-arg APP_VARIANT=secure -t securedev-app:secure .
 #             docker build --build-arg APP_VARIANT=vulnerable -t securedev-app:vulnerable .
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ARG APP_VARIANT=secure
 ENV APP_VARIANT=${APP_VARIANT} \
