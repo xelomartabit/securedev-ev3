@@ -1,4 +1,4 @@
-# SecureDev – Pipeline DevSecOps (EV3 OCY1102)
+# SecureDev – Pipeline DevSecOps (EV3 ciberseguridad)
 
 Pipeline CI/CD en **Jenkins + Docker** con revisiones de seguridad continuas:
 
